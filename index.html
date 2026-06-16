@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesan Untuk Bambang ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(-45deg,#ff4d6d,#ff85a2,#ffb3c6,#ffc2d1);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:25px;
+max-width:500px;
+color:white;
+box-shadow:0 0 30px rgba(255,255,255,0.3);
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+h1{
+font-size:30px;
+margin-bottom:15px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px white;
+}
+to{
+text-shadow:0 0 25px white,0 0 40px pink;
+}
+}
+
+#text{
+font-size:20px;
+line-height:1.7;
+min-height:180px;
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:fall linear forwards;
+pointer-events:none;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px);
+opacity:1;
+}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+.footer{
+margin-top:20px;
+font-size:22px;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.1);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>💌 Untuk Bambang Wahyu Tunggal 💌</h1>
+<p id="text"></p>
+<div class="footer">
+❤️ Dari pacar kamu yang gemes ❤️
+</div>
+</div>
+
+<script>
+
+const pesan =
+"Hai Sayangku, Bambang Wahyu Tunggal ❤️\n\n" +
+"Selamat malam ya sayangku.\n\n" +
+"Kalau hari ini capek, istirahat yang cukup yaa. " +
+"Terima kasih sudah bertahan sampai malam ini. " +
+"Aku bangga banget sama kamu.\n\n" +
+"Jangan lupa senyum ya gantengkuu. " +
+"Besok kita jalanin hari yang lebih baik lagi. " +
+"Aku selalu mendoakan hal-hal baik buat kamu.\n\n" +
+"Selamat tidur Bambang ❤️\n\n" +
+"Mimpi yang indah yaa sayang.\n\n" +
+"Aku sayang kamu lebih banyak dari jumlah bintang di langit malam ini 🌙✨";
+
+let i = 0;
+const textElement = document.getElementById("text");
+
+function ketik(){
+if(i < pesan.length){
+textElement.innerHTML += pesan.charAt(i) === "\n" ? "<br>" : pesan.charAt(i);
+i++;
+setTimeout(ketik,45);
+}
+}
+
+ketik();
+
+function buatHati(){
+const hati = document.createElement("div");
+hati.classList.add("heart");
+hati.innerHTML = ["❤️","💖","💕","💗","💘"][Math.floor(Math.random()*5)];
+hati.style.left = Math.random()*100 + "vw";
+hati.style.fontSize = (20 + Math.random()*30) + "px";
+hati.style.animationDuration = (4 + Math.random()*4) + "s";
+
+document.body.appendChild(hati);
+
+setTimeout(()=>{
+hati.remove();
+},8000);
+}
+
+setInterval(buatHati,250);
+
+</script>
+
+</body>
+</html>
